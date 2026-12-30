@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a3c">
+<meta name="description" content="CALENDAR PRO 2027 — plan, organize and celebrate.">
+<title>CALENDAR PRO 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero">
+    <div class="calendar-pro-temple-photo">
+      <img src="assets/design-originals-20261228/jagannath-temple-original.jpg"
+           alt="Jagannath Temple">
+    </div>
+    <div class="brand-mark">31</div>
+    <div class="brand-copy">
+      <div class="eyebrow" data-i18n="eyebrow">PLAN • ORGANIZE • CELEBRATE</div>
+      <h1>CALENDAR PRO <span id="heroYear">2027</span></h1>
+<div class="calendar-pro-hero-month" id="heroMonth">January</div>
+      <p data-i18n="tagline">Your year, beautifully organized.</p>
+    </div>
+    <div class="hero-greeting">
+  <span data-i18n="happy">Happy New Year</span>
+  <strong id="greetingYear">2027</strong>
+  <small data-i18n="newhopes">New year • New hopes • New beginnings</small>
+</div>
+<div class="calendar-pro-developer-photo">
+  <img src="assets/design-originals-20261228/developer-original-photo.webp"
+       alt="Calendar PRO Developer">
+</div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">CALENDAR PRO</div>
+      <button class="nav-item active" data-view="month"><span>▦</span><b data-i18n="monthly">Monthly Calendar</b></button>
+      <button class="nav-item" data-view="year"><span>▤</span><b data-i18n="yearly">Yearly Calendar</b></button>
+      <button class="nav-item" data-view="events"><span>✦</span><b data-i18n="events">Events & Reminders</b></button>
+      <button class="nav-item" data-view="notes"><span>✎</span><b data-i18n="notes">Notes</b></button>
+      <div class="side-bottom">
+        <label for="language">Language Change</label>
+        <select id="language" aria-label="Language Change"><option value="en">English</option><option value="or">Odia</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="as">Assamese</option><option value="mr">Marathi</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option><option value="ta">Tamil</option><option value="ml">Malayalam</option><option value="kn">Kannada</option><option value="te">Telugu</option></select>
+        <p data-i18n="offline">Works offline on this device</p>
+      </div>
+    </aside>
+    <main class="main-content">
+      <section class="toolbar">
+        <div class="year-picker"><label for="yearInput" data-i18n="year">Year</label><input id="yearInput" type="number" min="1900" max="2200" value="2027"></div>
+        <div class="month-controls"><button id="prevMonth" class="round-btn" aria-label="Previous month">‹</button><h2 id="periodTitle">January 2027</h2><button id="nextMonth" class="round-btn" aria-label="Next month">›</button></div>
+        <div class="view-controls"><button id="monthViewBtn" class="view-btn selected" data-i18n="month">Month</button><button id="yearViewBtn" class="view-btn" data-i18n="yearView">Year</button><button id="todayBtn" class="view-btn" data-i18n="today">Today</button></div>
+      </section>
+      <section class="content-grid" id="contentGrid">
+        <div class="calendar-panel panel"><div id="calendarView"></div></div>
+        <aside class="right-rail" id="rightRail">
+          <section class="panel rail-panel"><h3>✦ <span data-i18n="selectedDate">Selected Date</span></h3><div id="selectedDateText" class="selected-date">Select a date</div><div id="selectedDateItems" class="selected-items"></div><button id="addEventBtn" class="gold-button" data-i18n="addEvent">＋ Add Event / Note</button></section>
+          <section class="panel rail-panel"><h3>◷ <span data-i18n="upcoming">Upcoming Events</span></h3><div id="upcomingList" class="upcoming-list"></div></section>
+          <section class="panel quote-panel"><p data-i18n="quote">Dream big. Plan better. Achieve more.</p><small>CALENDAR PRO 2027</small></section>
+        </aside>
+      </section>
+      <section class="panel list-view hidden" id="listView">
+        <div class="list-toolbar"><h2 id="listHeading">Events & Reminders</h2><input id="searchInput" type="search" placeholder="Search events and notes..."><select id="categoryFilter"><option value="">All categories</option><option data-i18n="personal">Personal</option><option data-i18n="office">Office</option><option data-i18n="birthday">Birthday</option><option data-i18n="meeting">Meeting</option><option data-i18n="travel">Travel</option><option data-i18n="health">Health</option><option data-i18n="other">Other</option></select><select id="priorityFilter"><option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+        <div id="listResults"></div>
+      </section>
+      <footer class="footer"><span>CALENDAR PRO 2027</span><span data-i18n="footer">A smarter way to plan every day.</span><div class="footer-actions"><button id="backupBtn" class="text-button" data-i18n="backup">Backup Data</button><button id="restoreBtn" class="text-button" data-i18n="restore">Restore Data</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></footer>
+    </main>
+  </div>
+</div>
+<dialog id="eventDialog">
+<form id="eventForm">
+  <div class="dialog-head"><h2 id="dialogTitle" data-i18n="addItem">Add Event or Note</h2><button type="button" id="closeDialog" class="close-btn" aria-label="Close">×</button></div>
+  <div class="form-grid">
+    <div><label for="eventDate" data-i18n="date">Date</label><input id="eventDate" type="date" required></div>
+    <div><label for="eventType" data-i18n="type">Type</label><select id="eventType"><option value="event" data-i18n="event">Event / Reminder</option><option value="note" data-i18n="note">Note</option></select></div>
+    <div class="wide"><label for="eventTitle" data-i18n="title">Title</label><input id="eventTitle" type="text" maxlength="100" required placeholder="e.g. Team meeting" data-i18n-placeholder="titlePlaceholder"></div>
+    <div><label for="eventCategory" data-i18n="category">Category</label><select id="eventCategory"><option data-i18n="personal">Personal</option><option data-i18n="office">Office</option><option data-i18n="birthday">Birthday</option><option data-i18n="meeting">Meeting</option><option data-i18n="travel">Travel</option><option data-i18n="health">Health</option><option data-i18n="other">Other</option></select></div>
+    <div><label for="eventPriority" data-i18n="priority">Priority</label><select id="eventPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+    <div><label for="eventStart" data-i18n="startTime">Start time</label><input id="eventStart" type="time"></div>
+    <div><label for="eventEnd" data-i18n="endTime">End time</label><input id="eventEnd" type="time"></div>
+    <div><label for="eventRepeat" data-i18n="repeat">Repeat</label><select id="eventRepeat"><option value="none" data-i18n="noRepeat">Does not repeat</option><option value="daily" data-i18n="daily">Daily</option><option value="weekly" data-i18n="weekly">Weekly</option><option value="monthly" data-i18n="monthly">Monthly</option><option value="yearly" data-i18n="yearly">Yearly</option></select></div>
+    <div><label for="eventReminder" data-i18n="reminder">Reminder</label><select id="eventReminder"><option value="0" data-i18n="noReminder">No reminder</option><option value="5">5 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></div>
+    <div class="wide"><label for="eventLocation" data-i18n="location">Location</label><input id="eventLocation" type="text" maxlength="160" placeholder="Optional location" data-i18n-placeholder="optionalLocation"></div>
+    <div class="wide"><label for="eventDetails" data-i18n="description">Description / Details</label><textarea id="eventDetails" rows="3" maxlength="1500" placeholder="Add useful details..." data-i18n-placeholder="addDetails"></textarea></div>
+  </div>
+  <p id="conflictMessage" class="conflict-message" role="status"></p>
+  <div class="dialog-actions"><button type="button" id="deleteItemBtn" class="delete-button hidden" data-i18n="delete">Delete</button><span class="spacer"></span><button type="submit" class="gold-button" data-i18n="save">Save</button></div>
+  <input id="editingId" type="hidden">
+</form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
+
+
+
+
